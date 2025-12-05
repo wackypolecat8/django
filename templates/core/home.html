@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="bg-light py-5 mt-4 rounded shadow-sm">
+    <div class="container text-center py-4">
+
+        <h1 class="fw-bold mb-3">Portal Automotivo Integrado</h1>
+        <p class="fs-5 text-muted mx-auto" style="max-width: 720px;">
+            Um espaço online que conecta motoristas e especialistas automotivos, oferecendo praticidade e suporte eficiente.
+        </p>
+
+        {% if not user.is_authenticated %}
+            <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                    Entrar na Conta
+                </a>
+                <a href="{% url 'signup' %}" class="btn btn-outline-primary btn-lg">
+                    Criar Conta
+                </a>
+            </div>
+        {% else %}
+            <div class="mt-4">
+                <h3 class="mb-3">Olá, {{ user.username }}!</h3>
+
+                {% if user.is_cliente %}
+                    <a href="{% url 'dashboard_cliente' %}" class="btn btn-success btn-lg">
+                        Acessar Painel do Usuário
+                    </a>
+                {% elif user.is_oficina %}
+                    <a href="{% url 'dashboard_oficina' %}" class="btn btn-success btn-lg">
+                        Acessar Painel Técnico
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+<div class="row mt-5 g-4">
+
+    <div class="col-md-6">
+        <div class="p-5 h-100 bg-primary text-white rounded shadow">
+            <h2 class="mb-3">Painel Técnico</h2>
+            <p>
+                Obtenha novas solicitações, administre casos em andamento e fortaleça sua atuação profissional.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="p-5 h-100 bg-white border rounded shadow-sm">
+            <h2 class="mb-3">Painel do Usuário</h2>
+            <p>
+                Registre necessidades do seu veículo, acompanhe o progresso e gerencie tudo de forma prática.
+            </p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+

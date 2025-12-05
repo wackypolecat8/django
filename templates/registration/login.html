@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Painel do Usuário</h2>
+        <p class="text-muted">Gerencie suas solicitações e acompanhe o progresso de cada uma.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-secondary text-white fw-semibold">
+                    Criar Nova Solicitação
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-secondary w-100 mt-2">
+                            Registrar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTAGEM DAS SOLICITAÇÕES -->
+        <div class="col-lg-8">
+            <h4 class="mb-3">Registros Realizados</h4>
+
+            {% for item in problemas %}
+                <div class="card mb-3 shadow-sm
+                    {% if item.oficina %}
+                        border-success
+                    {% else %}
+                        border-warning
+                    {% endif %}">
+
+                    <div class="row g-0">
+
+                        <!-- BLOCO DE IMAGEM -->
+                        <div class="col-md-4">
+                            {% if item.imagem %}
+                                <img 
+                                    src="{{ item.imagem.url }}" 
+                                    class="img-fluid h-100 w-100 rounded-start" 
+                                    style="object-fit: cover;" 
+                                    alt="Imagem relacionada">
+                            {% else %}
+                                <div class="d-flex align-items-center justify-content-center h-100 bg-light text-muted">
+                                    Sem imagem disponível
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- INFORMAÇÕES DO REGISTRO -->
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ item.modelo_carro }}</h5>
+
+                                <h6 class="text-muted mb-2">{{ item.titulo }}</h6>
+
+                                <p class="card-text">{{ item.descricao }}</p>
+
+                                <div class="mt-3">
+                                    {% if item.oficina %}
+                                        <div class="alert alert-success mb-0 py-2">
+                                            <strong>Processo iniciado</strong><br>
+                                            Responsável: {{ item.oficina.username }}<br>
+                                            <small>Status atual: {{ item.get_status_display }}</small>
+                                        </div>
+                                    {% else %}
+                                        <div class="alert alert-warning mb-0 py-2">
+                                            <strong>Aguardando avaliação</strong><br>
+                                            Nenhum responsável atribuído ainda.
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            {% empty %}
+                <div class="alert alert-info">Nenhum registro foi encontrado até o momento.</div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
